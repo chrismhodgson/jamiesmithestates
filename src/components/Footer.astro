@@ -1,0 +1,58 @@
+---
+/**
+ * The footer and the Skylith theme scripts. The script order matters, so every tag is inline.
+ */
+const vendorScripts = [
+  'object-fit-images/dist/ofi.min.js',
+  'imagesloaded/imagesloaded.pkgd.min.js',
+  'gsap/src/minified/TweenMax.min.js',
+  'gsap/src/minified/plugins/ScrollToPlugin.min.js',
+  'popper.js/dist/umd/popper.min.js',
+  'bootstrap/dist/js/bootstrap.min.js',
+  'sticky-kit/dist/sticky-kit.min.js',
+  'jarallax/dist/jarallax.min.js',
+  'jarallax/dist/jarallax-video.min.js',
+  'flickity/dist/flickity.pkgd.min.js',
+  'isotope-layout/dist/isotope.pkgd.min.js',
+  'photoswipe/dist/photoswipe.min.js',
+  'photoswipe/dist/photoswipe-ui-default.min.js',
+  'justifiedGallery/dist/js/jquery.justifiedGallery.min.js',
+  'jquery-validation/dist/jquery.validate.min.js',
+  'hammerjs/hammer.min.js',
+  'nanoscroller/bin/javascripts/jquery.nanoscroller.js',
+  'keymaster/keymaster.js',
+];
+---
+<footer class="nk-footer" style="background-color: #101010;">
+    <div class="nk-footer-cont nk-footer-cont-md">
+        <div class="container text-center" style="position: relative;">
+            <div class="row vertical-gap sm-gap align-items-center">
+                <div class="col-lg-5 order-lg-3 text-lg-right">
+                    <div class="nk-social">
+                        <div class="nk-footer-text text-gray-7">
+                            <a class="text-gray-7" href="mailto:info@jamiesmithestates.com">info@jamiesmithestates.com</a>
+                            <span class="ml-5 mr-5 text-gray-1">|</span>
+                            <a class="text-gray-7" href="tel:07770 772922">07770 772922</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5 text-lg-left">
+                    <div class="nk-footer-text text-gray">
+                        <p>2019 &copy; Jamie Smith Estates.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-2">
+                    <a class="nk-footer-scroll-top-btn-2 nk-anchor  text-gray-1" href="#top">
+                        Go To Top
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+{vendorScripts.map((scriptPath) => <script is:inline src={`/public/assets/vendor/${scriptPath}`}></script>)}
+<script is:inline src="/public/assets/js/skylith.min.js"></script>
+<script is:inline src="/public/assets/js/skylith-init.js"></script>

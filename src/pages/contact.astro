@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Contact" seoTitle="Contact Jamie Smith Estates, Henley-on-Thames">
+
+<div class="container">
+    <div class="row vertical-gap">
+        <div class="col-lg-7">
+
+            <div class="nk-gap-5 mnt-10"></div>
+
+            <!-- START: Get in Touch -->
+            <h2>Get in Touch</h2>
+            <div class="nk-gap mnt-10"></div>
+
+
+            <form action="https://formspree.io/&#105;&#110;&#102;&#111;&#064;&#106;&#097;&#109;&#105;&#101;&#115;&#109;&#105;&#116;&#104;&#101;&#115;&#116;&#097;&#116;&#101;&#115;&#046;&#099;&#111;&#109;"
+                  class="nk-form" method="post">
+
+                <input type="hidden" name="_subject" value="Contact form submission!">
+                <input type="hidden" name="_next" value="http://www.jamiesmithestates.com/sent">
+                <input class="_gotcha" name="_gotcha">
+
+                <div class="row vertical-gap">
+                    <div class="col-md-6">
+                        <input required="true" type="text" class="form-control required" name="name" placeholder="Enter your name">
+                    </div>
+                    <div class="col-md-6">
+                        <input required="true" type="email" class="form-control required" name="_replyto" placeholder="Enter your email">
+                    </div>
+                </div>
+
+                <div class="nk-gap-1"></div>
+                <textarea required="true" class="form-control required" name="message" rows="8" placeholder="Enter your message" aria-required="true"></textarea>
+
+                <div class="nk-gap-1"></div>
+                <button class="nk-btn nk-btn-color-dark-1">Send Enquiry</button>
+            </form>
+            <!-- END: Get in Touch -->
+
+            <div class="nk-gap-5"></div>
+        </div>
+
+        <div class="col-lg-4 offset-lg-1">
+
+            <!-- START: Contact Info -->
+            <div class="nk-gap-3 mnt-10"></div>
+            <h3>Contact Details</h3>
+
+            <p class="mw-400">Let us know what you're looking for in a new property. We'll take a look and see if this could be the start of something beautiful.</p>
+
+            <ul class="nk-contact-info">
+                <li><strong>Address:</strong> Grigsby's Yard, Farm Road, <br>Henley-on-Thames, RG9 1EJ.</li>
+                <li><strong>Phone:</strong> <a class="text-dark" href="tel:07770 772922">07770 772922</a></li>
+                <li><strong>Email:</strong> <a class="text-dark" href="mailto:info@jamiesmithestates.com">info@jamiesmithestates.com</a></li>
+            </ul>
+            <!-- END: Contact Info -->
+
+            <div class="nk-gap-4"></div>
+
+        </div>
+    </div>
+</div>
+
+</BaseLayout>

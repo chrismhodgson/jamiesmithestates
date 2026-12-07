@@ -1,0 +1,230 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getUpdates } from '../library/getUpdates';
+import { formatDate } from '../library/formatDate';
+
+const latestUpdates = (await getUpdates()).reverse().slice(0, 3);
+---
+<BaseLayout
+    seoTitle="Jamie Smith Estates, Property Developers, Henley-on-Thames"
+    seoDescription="Jamie Smith Estates are property developers based in Henley-on-Thames with over 20 years experience."
+>
+<!-- START: Slider -->
+<div class="nk-slider bg-dark" data-show-nav="true" data-show-bullets="false" data-show-arrows="false" data-autoplay="10000" data-content-centering="center" data-height="670">
+    <div class="nk-slider-item">
+        <img src="/public/custom/images/home/slider/FerryCottageFront.jpg" alt="Property Developers in Henley" class="nk-slider-image">
+        <div class="nk-slider-content">
+            <div class="nk-gap-3"></div>
+            <h2 class="text-white text-uppercase display-5">Beautiful traditional<br>homes</h2>
+            <div class="nk-gap"></div>
+            <a href="/projects/" class="nk-btn nk-btn-outline nk-btn-color-white">Our Projects</a>
+        </div>
+    </div>
+    <div class="nk-slider-item">
+        <img src="/public/custom/images/home/slider/HickmanHaywood.jpg" alt="Property Developers, Henley-on-Thames, Jamie Smith Estates" class="nk-slider-image">
+        <div class="nk-slider-content">
+            <div class="nk-gap-3"></div>
+            <h2 class="text-white text-uppercase display-5">Quality <br>craftsmanship</h2>
+            <div class="nk-gap"></div>
+            <a href="/projects/" class="nk-btn nk-btn-outline nk-btn-color-white">Our Projects</a>
+        </div>
+    </div>
+    <div class="nk-slider-item">
+        <img src="/public/custom/images/home/slider/ThePinesRear.jpg" alt="Property Developers, Henley-on-Thames, Jamie Smith Estates" class="nk-slider-image">
+        <div class="nk-slider-content">
+            <div class="nk-gap-3"></div>
+            <h2 class="text-white text-uppercase display-5">Great attention <br>to detail</h2>
+            <div class="nk-gap"></div>
+            <a href="/projects/" class="nk-btn nk-btn-outline nk-btn-color-white">Our Projects</a>
+        </div>
+    </div>
+</div>
+<!-- END: Slider -->
+
+
+<!-- START: Who We Are -->
+<div class="container">
+    <div class="nk-gap-5"></div>
+    <div class="row">
+        <div class="col-md-5">
+            <img class="nk-img-stretch" src="/public/custom/images/home/GroundFloorPlan.jpg" alt="Property Developers, Henley-on-Thames, Jamie Smith Estates">
+        </div>
+
+        <div class="col-md-4 offset-md-1">
+            <div class="nk-gap-5"></div>
+            <div class="nk-subtitle-3">Who We Are</div>
+            <h2 class="h2 text-uppercase">Property<br> Developers</h2>
+
+            <div class="nk-gap"></div>
+            <h3>
+                Building beautiful traditional homes in the Henley area for over 20 years with quality craftsmanship and great attention to detail.
+            </h3>
+
+            <div class="nk-gap"></div>
+            <a href="/about/" class="nk-btn nk-btn-md nk-btn-outline nk-btn-color-gray-7 nk-btn-hover-color-dark-2 text-dark">Read More</a>
+        </div>
+    </div>
+    <div class="nk-gap-5"></div>
+</div>
+<!-- END: Who We Are -->
+
+
+<!-- START: testimonials -->
+<div class="bg-dark">
+    <div class="container">
+
+        <div class="nk-gap-5"></div>
+
+        <div class="row">
+
+            <div class="col-md-4 offset-md-1">
+                <div class="nk-subtitle-3 text-white">Testimonials</div>
+                <h2 class="h2 text-uppercase text-white">What our <br> Customers say</h2>
+
+                <div class="nk-gap"></div>
+
+                <blockquote class="text-white">
+                    "Jamie takes real pride in his craftsmanship and that of his team, as a result the finish
+                    was to a high quality standard. He was attentive to our requirements during the build and post
+                    purchase has attended promptly to the normal minor snagging issues."
+                </blockquote>
+                <p>Alan Trotter, 2017</p>
+            </div>
+
+            <div class="col-md-5 offset-md-1">
+                <div class="nk-gap-3"></div>
+
+                <blockquote class="text-white">
+                    "Thank you for creating such as beautiful home. Everywhere we look, It's finished in
+                    such detail, we love it."
+                </blockquote>
+                <p>Anna and Billy, 2018</p>
+
+                <blockquote class="text-white">
+                    "Specification was easy and Jamie was fair on costings and kept us fully advised on progress.
+                    We are delighted with our new home and can fully recommend Jamie Smith Estates."
+                </blockquote>
+                <p>Ross Brawn, 2019</p>
+            </div>
+        </div>
+
+        <div class="nk-gap-4"></div>
+    </div>
+</div>
+<!-- END: testimonials -->
+
+<!-- START: Blog -->
+<div class="bg-white">
+    <div class="container">
+        <div class="nk-gap-5"></div>
+
+        <div class="ml-60">
+            <div class="nk-subtitle-3">News</div>
+            <h2 class="h2 text-uppercase">Latest <br> Project Updates</h2>
+        </div>
+
+        <div class="nk-gap-2"></div>
+
+        <div class="nk-blog-isotope nk-isotope nk-blog-isotope-no-shadow nk-isotope-gap nk-isotope-3-cols">
+
+            {latestUpdates.map((update) => (
+            <div class="nk-isotope-item" data-filter="Nature">
+                <div class="nk-blog-post">
+                    <div class="nk-post-thumb">
+                        <a href={update.url}>
+                            <img class="nk-img-stretch" src={`/public/custom/images/blog/${update.entry.data.image}`}
+                                 alt="Property Developers, Henley-on-Thames, Jamie Smith Estates" >
+                        </a>
+                    </div>
+
+                    <div class="nk-post-date">
+                        {formatDate(update.date, 'short')}
+                    </div>
+
+                    <h2 class="nk-post-title h6 text-uppercase">
+                        <a href={update.url}>{update.entry.data.title}</a>
+                    </h2>
+
+                    <div class="nk-post-text">
+                        {update.entry.data.strapline}
+                    </div>
+                </div>
+            </div>
+            ))}
+
+        </div>
+
+        <div class="nk-gap-2"></div>
+
+        <!-- <div class="text-center">-->
+        <!--    <a href="#" class="nk-btn nk-btn-md nk-btn-outline nk-btn-color-gray-7 nk-btn-hover-color-dark-2 text-dark">View More</a>-->
+        <!-- </div>-->
+        <!-- <div class="nk-gap-5"></div>-->
+    </div>
+</div>
+<!-- END: Blog -->
+
+
+<!-- START: Works Categories -->
+<div class="container-fluid">
+    <div class="nk-portfolio-list nk-isotope nk-isotope-3-cols">
+        <div class="nk-isotope-item">
+            <div class="nk-portfolio-item nk-portfolio-item-info-style-5 hover">
+                <img src="/public/custom/images/home/HilchoiceFireplace.jpg" alt="" class="nk-portfolio-item-image">
+                <div class="nk-portfolio-item-info nk-portfolio-item-info-bottom">
+                    <div>
+                        <h3 class="nk-portfolio-item-title text-uppercase h4">Traditional Features</h3>
+                        <div class="nk-gap-1"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="nk-isotope-item">
+            <div class="nk-portfolio-item nk-portfolio-item-info-style-5 hover">
+                <img src="/public/custom/images/home/HilchoiceDining.jpg" alt="" class="nk-portfolio-item-image">
+                <div class="nk-portfolio-item-info nk-portfolio-item-info-bottom">
+                    <div>
+                        <h3 class="nk-portfolio-item-title text-uppercase h4">Amazing Spaces</h3>
+                        <div class="nk-gap-1"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="nk-isotope-item">
+            <div class="nk-portfolio-item nk-portfolio-item-info-style-5 hover">
+                <img src="/public/custom/images/home/StAndrewsKitchen.jpg" alt="" class="nk-portfolio-item-image">
+                <div class="nk-portfolio-item-info nk-portfolio-item-info-bottom">
+                    <div>
+                        <h3 class="nk-portfolio-item-title text-uppercase h4">Beautiful Interiors</h3>
+                        <div class="nk-gap-1"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<!-- END: Works Categories -->
+
+
+
+<!-- START: Let's Work Together -->
+<div class="nk-box bg-dark-1 text-center">
+    <div class="nk-gap-5"></div>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2">
+                <h2 class="text-uppercase text-white">Let's work together</h2>
+                <div class="nk-gap-1 mnt-20"></div>
+                <p class="text-white">Let us know what you're looking for in a new property. We'll take a look and see if this could be the start of something beautiful.</p>
+                <div class="nk-gap mnt-9"></div>
+                <a href="/contact/" class="nk-btn nk-btn-outline nk-btn-color-gray nk-btn-hover-color-white text-white">Contact Us</a>
+            </div>
+        </div>
+    </div>
+    <div class="nk-gap-5"></div>
+</div>
+<!-- END: Let's Work Together -->
+</BaseLayout>

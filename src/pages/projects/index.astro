@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProjects } from '../../library/getProjects';
+import { formatDate } from '../../library/formatDate';
+
+// The Jekyll site showed the 12 newest projects, so the oldest one is not listed.
+const listedProjects = (await getProjects()).reverse().slice(0, 12);
+---
+<BaseLayout title="Henley Property Developer Projects, Jamie Smith Estates">
+<div class="container">
+    <div class="nk-gap-4"></div>
+
+    <div class="nk-portfolio-list nk-isotope nk-isotope-3-cols nk-isotope-gap nk-popup-gallery">
+        {listedProjects.map((project) => (
+            <div class="nk-isotope-item" data-filter="Interior">
+                <div class="nk-portfolio-item nk-portfolio-item-info-style-6">
+                    <a href={project.url} class="nk-portfolio-item-link"></a>
+                    <div class="nk-portfolio-item-image-wrap">
+                        <img class="nk-portfolio-item-image" src={`/public/custom/images/projects/${project.imageName}-listing.jpg`} alt="Property Developers Project, Henley-on-Thames">
+                    </div>
+                    <div class="nk-portfolio-item-info">
+                        <div>
+                            <h2 class="nk-portfolio-item-title h6 mb0">{project.entry.data.title}</h2>
+                            <div class="nk-portfolio-item-category mt-0">
+                                <div style="height: 1em">
+                                    {project.entry.data.completed
+                                        ? `Completed ${formatDate(project.date, 'year')}`
+                                        : <span style="font-size: 1.25em; color: darkred">Due for completion {formatDate(project.date, 'monthYear')}</span>}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        ))}
+    </div>
+
+    <div class="nk-gap-4"></div>
+</div>
+</BaseLayout>
