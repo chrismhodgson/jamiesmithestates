@@ -31,6 +31,22 @@ Push to `master`. The workflow in `.github/workflows/deploy.yml` builds the site
 | `src/library/` | Helper functions for dates, URLs and content |
 | `static/` | Files copied to the site as they are: CSS, scripts, images and `CNAME` |
 
+## Change the content with Claude Code
+
+The `update-site` skill in `.claude/skills/update-site/` adds and changes projects and update posts. Give Claude Code the text and the photos, for example "Mark Lucys Farm Barns as completed in May 2026 and use this photo as the banner". The skill crops the photos, writes the files, runs the build and opens a pull request.
+
+The sections below describe the same work by hand.
+
+## Prepare a photo
+
+Run the image script to crop and resize a photo and save it with the right name. The script also reads iPhone HEIC photos.
+
+```bash
+npm run -s prepare-image -- --role banner --source ~/Photos/front.jpg --name Lucys-Farm-Barns
+```
+
+The roles are `banner`, `listing`, `gallery` (with `--number`) and `update`. The default crop keeps the centre of the photo. To keep another part, add `--focus top`, `bottom`, `left` or `right`. The script file describes all the options.
+
 ## Add a project
 
 1. Create `src/content/projects/YYYY-MM-DD-name.md`. The date is the completion date, or the expected completion date. The name becomes the URL, for example `/projects/name/`.
@@ -46,15 +62,15 @@ Push to `master`. The workflow in `.github/workflows/deploy.yml` builds the site
    ---
    ```
 
-3. Add the images to `static/public/custom/images/projects/`. Each file name starts with the title, with each space changed to a hyphen:
+3. Add the images to `static/public/custom/images/projects/` with the image script. Each file name starts with the title, with each space changed to a hyphen:
 
-   | File | Size | Use |
-   |---|---|---|
-   | `Lucys-Farm-Barns-single.jpg` | 1440 × 469 | Banner at the top of the project page |
-   | `Lucys-Farm-Barns-listing.jpg` | 511 × 650 | Tile on the Projects page |
-   | `Lucys-Farm-Barns-1.jpg` to `-N.jpg` | 540 × 365 | Gallery. N is the `images` value. |
+   | File | Role | Size | Use |
+   |---|---|---|---|
+   | `Lucys-Farm-Barns-single.jpg` | `banner` | 1920 × 625 | Banner at the top of the project page |
+   | `Lucys-Farm-Barns-listing.jpg` | `listing` | 766 × 975 | Tile on the Projects page |
+   | `Lucys-Farm-Barns-1.jpg` to `-N.jpg` | `gallery` | 1080 × 730 | Gallery. N is the `images` value. |
 
-If a required front matter field is missing, the build fails and names the file.
+If a required front matter field or an image is missing, the build fails and names the file.
 
 ## Add an update post
 
@@ -70,4 +86,4 @@ If a required front matter field is missing, the build fails and names the file.
    ---
    ```
 
-3. Add the image (730 × 475) to `static/public/custom/images/blog/`.
+3. Add the image to `static/public/custom/images/blog/` with the image script and `--role update`. The build fails if the image is missing, or if `project` does not match a project.
