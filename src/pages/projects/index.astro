@@ -3,8 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getProjects } from '../../library/getProjects';
 import { formatDate } from '../../library/formatDate';
 
-// The Jekyll site showed the 12 newest projects, so the oldest one is not listed.
-const listedProjects = (await getProjects()).reverse().slice(0, 12);
+const listedProjects = (await getProjects()).reverse();
 ---
 <BaseLayout title="Henley Property Developer Projects, Jamie Smith Estates">
 <div class="container">

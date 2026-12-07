@@ -162,6 +162,6 @@ Do not push to `master` directly, and do not merge the pull request yourself.
 ## Things to know
 
 - The home page shows the 3 newest update posts. The Updates page shows the 10 newest.
-- The Projects page shows the 12 newest projects.
+- The Projects page shows all projects, newest first.
 - The sidebar on the update pages lists up to 5 current and 5 completed projects.
 - The images that are not project or post photos (the home page slider, the About page) are in `static/public/custom/images/home/` and `static/public/custom/images/about/`. This skill does not change them.
