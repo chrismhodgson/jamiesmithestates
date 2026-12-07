@@ -2,8 +2,9 @@
 title: Lucys Farm Barns
 seo_title: Lucys Farm Barns, Harpsden, Jamie Smith Estates
 completed: true
-images: 5
+images: 7
 address: Harpsden, Henley-on-Thames.
+sold_status: 1 unit remaining
 ---
 
 <p>This is an exceptional development of 3 barn style dwellings, 
