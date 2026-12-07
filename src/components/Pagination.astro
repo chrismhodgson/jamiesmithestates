@@ -1,0 +1,32 @@
+---
+/**
+ * Previous and next links at the bottom of a project or post page.
+ */
+interface Props {
+  /**
+   * The older neighbour, if there is one.
+   */
+  previous?: { url: string; title: string };
+  /**
+   * The newer neighbour, if there is one.
+   */
+  next?: { url: string; title: string };
+  /**
+   * Extra classes for the bar, for example "bg-gray-3".
+   */
+  className?: string;
+  /**
+   * Shows the centre squares icon, as on post pages.
+   */
+  showCentreIcon?: boolean;
+}
+
+const { previous, next, className = '', showCentreIcon = false } = Astro.props;
+---
+<div class={`nk-pagination nk-pagination-center ${className}`.trim()}>
+    <div class="container">
+        {previous && <a class="nk-pagination-prev" href={previous.url}><span class="pe-7s-angle-left"></span> {previous.title}</a>}
+        {showCentreIcon && <a class="nk-pagination-center" href="#"><span class="nk-icon-squares"></span></a>}
+        {next && <a class="nk-pagination-next" href={next.url}>{next.title}<span class="pe-7s-angle-right"></span></a>}
+    </div>
+</div>

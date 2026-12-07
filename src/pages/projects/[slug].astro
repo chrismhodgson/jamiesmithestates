@@ -1,0 +1,108 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ParallaxHeader from '../../components/ParallaxHeader.astro';
+import Pagination from '../../components/Pagination.astro';
+import { getProjects, type Project } from '../../library/getProjects';
+import { formatDate } from '../../library/formatDate';
+
+/**
+ * Builds one page per project, with links to the older and newer project.
+ */
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project, index) => ({
+    params: { slug: project.slug },
+    props: { project, previous: projects[index - 1], next: projects[index + 1] },
+  }));
+}
+
+interface Props {
+  /**
+   * The project this page shows.
+   */
+  project: Project;
+  /**
+   * The older project, if there is one.
+   */
+  previous?: Project;
+  /**
+   * The newer project, if there is one.
+   */
+  next?: Project;
+}
+
+const { project, previous, next } = Astro.props;
+const { data } = project.entry;
+const { Content } = await render(project.entry);
+const imageFolder = '/public/custom/images/projects';
+const galleryNumbers = Array.from({ length: data.images ?? 0 }, (_, index) => index + 1);
+const toLink = (neighbour?: Project) => neighbour && { url: neighbour.url, title: neighbour.entry.data.title };
+---
+<BaseLayout title={data.title} seoTitle={data.seo_title} seoDescription={data.seo_description}>
+<ParallaxHeader imageUrl={`${imageFolder}/${project.imageName}-single.jpg`} />
+
+<div class="bg-white">
+    <div class="container">
+        <div class="nk-portfolio-single">
+            <div class="nk-gap-4"></div>
+
+            <div class="row vertical-gap">
+                <div class="col-lg-5 offset-lg-1">
+                    <div class="nk-portfolio-info">
+                        <div class="nk-portfolio-text h2 lh-30">{data.title}</div>
+                        <div class="nk-gap"></div>
+                        <div class="nk-portfolio-text h6 lh-25">
+                            <Content />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 offset-lg-1">
+                    <div class="nk-portfolio-info">
+                        <div class="nk-portfolio-text text-black h7 lh-25">
+                            <h5>Address</h5>
+                            {data.address}
+                        </div>
+
+                        {data.sold_status && (
+                            <Fragment>
+                                <hr/>
+                                <div class="nk-portfolio-text text-black h7 lh-25">
+                                    <h5>For Sale Status</h5>
+                                    {data.sold_status}
+                                </div>
+                            </Fragment>
+                        )}
+
+                        <hr/>
+                        <div class="nk-portfolio-text text-black h7 lh-25">
+                            <h5>Build Status</h5>
+                            {data.completed
+                                ? `Completed ${formatDate(project.date, 'year')}`
+                                : <span style="color: darkred">Due for completion {formatDate(project.date, 'monthYear')}</span>}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {galleryNumbers.length > 0 ? (
+            <Fragment>
+                <div class="nk-gap-2"></div>
+                <div class="nk-justified-gallery nk-portfolio-list">
+                    {galleryNumbers.map((imageNumber) => (
+                        <div class="nk-portfolio-item nk-portfolio-item-info-style-1">
+                            <img class="nk-portfolio-item-image" src={`${imageFolder}/${project.imageName}-${imageNumber}.jpg`} alt="">
+                        </div>
+                    ))}
+                </div>
+                <div class="nk-gap-2"></div>
+            </Fragment>
+        ) : (
+            <div class="nk-gap-3"></div>
+        )}
+    </div>
+</div>
+
+<Pagination previous={toLink(previous)} next={toLink(next)} className="bg-gray-3" />
+</BaseLayout>

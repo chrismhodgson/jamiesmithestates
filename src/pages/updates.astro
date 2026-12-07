@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ParallaxHeader from '../components/ParallaxHeader.astro';
+import ProjectSidebar from '../components/ProjectSidebar.astro';
+import { getUpdates } from '../library/getUpdates';
+import { getExcerpt } from '../library/getExcerpt';
+import { formatDate } from '../library/formatDate';
+
+const latestUpdates = (await getUpdates()).reverse().slice(0, 10);
+---
+<BaseLayout
+    title="Project Updates"
+    seoTitle="Project Updates, Henley Property Development, Jamie Smith Estates"
+    seoDescription="Latest property development news and project updates from Jamie Smith Estates in Henley-on-Thames."
+>
+<ParallaxHeader imageUrl="/public/custom/images/blog/ThePinesFront.jpg" heading="Jamie Smith Estates Project Updates" />
+
+<div class="container">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="nk-gap-5"></div>
+
+            <div class="nk-blog-isotope-2 nk-isotope nk-isotope-gap nk-isotope-1-cols">
+                {latestUpdates.map((update) => (
+                    <div class="nk-isotope-item">
+                        <div class="nk-blog-post">
+                            <div class="nk-post-thumb">
+                                <a href={update.url}>
+                                    <img src={`/public/custom/images/blog/${update.entry.data.image}`} alt={update.entry.data.title} class="nk-img-stretch">
+                                </a>
+                            </div>
+                            <h2 class="nk-post-title h3"><a href={update.url}>{update.entry.data.title}</a></h2>
+
+                            <div class="nk-post-date">{formatDate(update.date, 'short')}</div>
+
+                            <div class="nk-post-text">
+                                <Fragment set:html={getExcerpt(update.entry.rendered?.html ?? '')} />
+                                {update.entry.data.project && (
+                                    <a href={`/projects/${update.entry.data.project}/`} class="nk-btn nk-btn-md nk-btn-outline nk-btn-color-dark-1 nk-btn-hover-color-dark-3 text-dark">View Project</a>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                ))}
+            </div>
+
+            <div class="nk-gap-5"></div>
+        </div>
+
+        <div class="col-lg-4">
+            <ProjectSidebar />
+        </div>
+    </div>
+</div>
+</BaseLayout>

@@ -1,0 +1,35 @@
+---
+/**
+ * The full-width parallax banner at the top of project, post and updates pages.
+ */
+interface Props {
+  /**
+   * The banner image URL.
+   */
+  imageUrl: string;
+  /**
+   * Optional heading text over a dark overlay.
+   */
+  heading?: string;
+}
+
+const { imageUrl, heading } = Astro.props;
+---
+<div class="nk-header-title nk-header-title-parallax-content nk-header-content-center-center">
+    <div class="bg-image bg-image-parallax">
+        <img src={imageUrl} alt="" class="jarallax-img">
+        {heading && <div class="bg-image-overlay" style="background-color: rgba(0, 0, 0, 0.6);"></div>}
+    </div>
+
+    <div class="nk-header-content">
+        <div class="nk-header-content-inner">
+            {heading && (
+                <div class="container">
+                    <div class="nk-header-text text-white">
+                        <h1 class="nk-title text-white">{heading}</h1>
+                    </div>
+                </div>
+            )}
+        </div>
+    </div>
+</div>

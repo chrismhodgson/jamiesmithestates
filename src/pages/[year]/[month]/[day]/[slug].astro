@@ -1,0 +1,77 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ParallaxHeader from '../../../../components/ParallaxHeader.astro';
+import ProjectSidebar from '../../../../components/ProjectSidebar.astro';
+import Pagination from '../../../../components/Pagination.astro';
+import { getUpdates, type Update } from '../../../../library/getUpdates';
+import { formatDate } from '../../../../library/formatDate';
+
+/**
+ * Builds one page per update at its Jekyll URL, for example /2025/10/04/Lucys-Farm-Barns/.
+ */
+export async function getStaticPaths() {
+  const updates = await getUpdates();
+  return updates.map((update, index) => {
+    const [year, month, day] = update.entry.id.split('-');
+    return {
+      params: { year, month, day, slug: update.slug },
+      props: { update, previous: updates[index - 1], next: updates[index + 1] },
+    };
+  });
+}
+
+interface Props {
+  /**
+   * The update this page shows.
+   */
+  update: Update;
+  /**
+   * The older update, if there is one.
+   */
+  previous?: Update;
+  /**
+   * The newer update, if there is one.
+   */
+  next?: Update;
+}
+
+const { update, previous, next } = Astro.props;
+const { data } = update.entry;
+const { Content } = await render(update.entry);
+const toLink = (neighbour?: Update) => neighbour && { url: neighbour.url, title: neighbour.entry.data.title };
+---
+<BaseLayout title={data.title} seoTitle={data.seo_title} seoDescription={data.seo_description}>
+<ParallaxHeader imageUrl="/public/custom/images/blog/ThePinesRear.jpg" heading="Jamie Smith Estates Project Updates" />
+
+<div class="container">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="nk-gap-5"></div>
+
+            <div class="nk-blog-post nk-blog-post-single nk-blog-post-single-style-2">
+                <img class="nk-post-img" src={`/public/custom/images/blog/${data.image}`} alt="">
+
+                <h1 class="h2">{data.title}</h1>
+
+                <div class="nk-post-meta">
+                    <div class="nk-post-date">{formatDate(update.date, 'short')}</div>
+                </div>
+
+                <div class="nk-post-text">
+                    <Content />
+                    <a href={`/projects/${data.project}/`} class="nk-btn nk-btn-md nk-btn-outline nk-btn-color-dark-1 nk-btn-hover-color-dark-3 text-dark">View Project</a>
+                </div>
+            </div>
+
+            <div class="nk-gap-5"></div>
+        </div>
+
+        <div class="col-lg-4">
+            <ProjectSidebar />
+        </div>
+    </div>
+</div>
+
+<Pagination previous={toLink(previous)} next={toLink(next)} showCentreIcon />
+</BaseLayout>
