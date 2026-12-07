@@ -1,6 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { parseEntryId } from './parseEntryId';
 import { toImageName } from './toImageName';
+import { findMissingImages } from './findMissingImages';
 
 /**
  * A project with the values the pages need, worked out once.
@@ -29,6 +30,22 @@ export interface Project {
 }
 
 /**
+ * Throws when a project is missing its banner, listing tile or one of its gallery images,
+ * so a mistake fails the build instead of showing a broken page.
+ */
+const assertImagesExist = (project: Project) => {
+  const galleryImages = Array.from({ length: project.entry.data.images ?? 0 }, (_, index) => `projects/${project.imageName}-${index + 1}.jpg`);
+  const missingImages = findMissingImages([
+    `projects/${project.imageName}-single.jpg`,
+    `projects/${project.imageName}-listing.jpg`,
+    ...galleryImages,
+  ]);
+  if (missingImages.length > 0) {
+    throw new Error(`Project "${project.entry.id}" is missing these images in static/public/custom/images: ${missingImages.join(', ')}`);
+  }
+};
+
+/**
  * Returns every project, oldest first. Projects with the same date sort by file name, as in Jekyll.
  */
 export async function getProjects(): Promise<Project[]> {
@@ -37,12 +54,14 @@ export async function getProjects(): Promise<Project[]> {
     .sort((first, second) => first.id.localeCompare(second.id))
     .map((entry) => {
       const { date, slug } = parseEntryId(entry.id);
-      return {
+      const project = {
         entry,
         date,
         slug,
         url: `/projects/${slug}/`,
         imageName: toImageName(entry.data.title),
       };
+      assertImagesExist(project);
+      return project;
     });
 }
