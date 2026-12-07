@@ -8,6 +8,6 @@ address: Binfield Heath, Henley-on-Thames.
 <p>A brand new development of 2 semi-detached Victorian style villas,
 located in the centre of the village of Binfield Heath.</p>
 
-<p>Circa 2100 sqft.</p>
+<p>Each villa is circa 2100 sqft.</p>
 
 <p>Expected completion at the end of 2027.</p>
